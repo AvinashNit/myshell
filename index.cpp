@@ -13,7 +13,7 @@ int main()
             GENERIC_READ,
             FILE_SHARE_READ,
             NULL,
-            OPEN_EXISTING,
+            OPEN_ALWAYS,
             0,
             NULL
     );
