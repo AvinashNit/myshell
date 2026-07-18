@@ -1,23 +1,31 @@
 
 #include <iostream>
 #include <string>
+#include <windows.h>
 using namespace std;
 int main()
 {
     cout<<"-----------------------------------------WELCOME----------------------------------------" <<endl;
-    string command;
+   char buffer[100];
+   DWORD bytesRead;
+    HANDLE hFile = CreateFile(
+            "notes.txt",
+            GENERIC_READ,
+            FILE_SHARE_READ,
+            NULL,
+            OPEN_EXISTING,
+            0,
+            NULL
+    );
 
-    while(1)
+    BOOL success  = ReadFile( hFile ,buffer, sizeof( buffer ),&bytesRead,NULL);
+    cout<< hFile;
+    cout<<"reading " <<endl;; 
+    cout<<success <<endl;;
+    for( int i=0;i<100;i++)
     {
-        cout<<"$ ";
-
-        getline( cin, command );
-
-        if( command == "exit" )
-        break;
-
-        cout<< command << ": not found " <<endl; 
-
+        cout<< buffer[i];
     }
+
     return 0;
 }
