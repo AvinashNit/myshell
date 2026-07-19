@@ -6,44 +6,61 @@ using namespace std;
 int main()
 {
     cout<<"-----------------------------------------WELCOME----------------------------------------" <<endl;
-   char buffer[100];
-   DWORD bytesRead;
-
-
-   HANDLE hIn = GetStdHandle(STD_INPUT_HANDLE);
-   HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-   HANDLE hErr = GetStdHandle(STD_ERROR_HANDLE);
-
-   DWORD written;
-
-   ReadFile(
-    hIn,
-    buffer,
-    sizeof( buffer ),
-    &bytesRead,
-    NULL
-);
-   
-cout<< "Read bytes: " << bytesRead <<endl;
-
-    WriteFile(
-        hOut,
-        buffer,
-        bytesRead,
-        &written,
+    
+    HANDLE hFile = CreateFile(
+        "notes.txt",
+        GENERIC_READ,
+        FILE_SHARE_READ,
+        NULL,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED,
         NULL
+        
+        
+
     );
 
+    char buffer[10000];
+    DWORD bytesRead;
+
+    //overlapped object
+    OVERLAPPED ov {};
+
+    
+
+    BOOL fileRead = ReadFile(
+        hFile,
+        buffer,
+        sizeof( buffer ),
+        &bytesRead,
+        &ov
+    );
+
+    DWORD err;
+    err = GetLastError();
+    cout<< endl<< err<< endl ;
+    cout<< fileRead;
+
+    while (true)
+    {
+            BOOL ok = GetOverlappedResult(
+            hFile,
+            &ov,
+            &bytesRead,
+            FALSE      // don't wait
+        );
+
+    if (ok)
+        {
+            cout<< "WAIT complete";
+            break;
+        }
+
+        cout<<"waiting" << endl;
 
 
 
-cout<< "Bytes written : " << written << endl;
+}
+    
 
-
-
-
-
-
-
-    return 0;
 }
